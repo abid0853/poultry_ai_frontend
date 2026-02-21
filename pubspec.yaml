@@ -1,0 +1,57 @@
+name: poultry_shield_ai
+description: "A new Flutter project."
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  
+  # NETWORK (Added for API)
+  http: ^1.1.0
+  shared_preferences: ^2.2.2
+
+  webview_flutter: ^4.13.1
+
+  image_picker: ^1.1.2
+
+  firebase_core: ^3.0.0
+  cloud_firestore: ^5.0.0
+  flutter_map: ^7.0.0       # The map widget
+  latlong2: ^0.9.1        # For handling geographical coordinates
+
+  # AUDIO RECORDER
+  record: ^5.2.0
+  path_provider: ^2.1.1
+  permission_handler: ^11.0.1
+  
+  # ICONS & UI
+  cupertino_icons: ^1.0.8
+  avatar_glow: ^2.0.2
+  google_fonts: ^6.1.0
+
+  flutter_markdown: ^0.6.14
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+
+  # ASSETS
+  assets:
+    - assets/images/
+    - assets/audio/
+    - assets/ml_models/
+
+# FIX FOR VERSION CONFLICTS
+dependency_overrides:
+  record_linux: ^1.0.1
+  record_platform_interface: ^1.1.0

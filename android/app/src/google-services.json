@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "120755271344",
+    "project_id": "poultrysheild",
+    "storage_bucket": "poultrysheild.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:120755271344:android:81197484ae7b790a96ed75",
+        "android_client_info": {
+          "package_name": "com.example.poultry_shield_ai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAMffOGO9qys-Z2Dvyd53-GtF4IAQCaimY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
