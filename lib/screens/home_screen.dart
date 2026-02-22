@@ -5,8 +5,8 @@ import 'package:poultry_shield_ai/services/audio_service.dart';
 import 'package:poultry_shield_ai/screens/result_screen.dart';
 import 'package:poultry_shield_ai/services/storage_service.dart';
 import 'package:poultry_shield_ai/screens/chat_screen.dart';
-import 'package:poultry_shield_ai/screens/web_map_screen.dart';
-import 'package:poultry_shield_ai/screens/visual_scan_screen.dart';
+import 'package:poultry_shield_ai/screens/map_screen.dart'; 
+import 'package:poultry_shield_ai/screens/image_check_screen.dart'; 
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -52,15 +52,13 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
       ),
-      body: SingleChildScrollView(
+      body: SingleChildScrollView( // Added to prevent overflow on smaller screens
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const SizedBox(height: 20),
-
-            // 1. HEADER TEXT
+            const SizedBox(height: 40),
             Text(
-              _isRecording ? "Listening..." : "Tap to Analyze",
+              _isRecording ? "Listening..." : "Tap to Analyze Audio",
               style: GoogleFonts.poppins(
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
@@ -75,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             const SizedBox(height: 40),
 
-            // 2. MICROPHONE BUTTON (AUDIO)
+            // 🎤 RECORD AUDIO BUTTON
             AvatarGlow(
               animate: _isRecording,
               glowColor: Colors.red,
@@ -92,8 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       await Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) =>
-                              ResultScreen(filePath: filePath),
+                          builder: (context) => ResultScreen(filePath: filePath),
                         ),
                       );
                       _loadStats();
@@ -104,13 +101,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   }
                 },
                 child: Container(
-                  width: 140,
-                  height: 140,
+                  width: 160,
+                  height: 160,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: _isRecording ? Colors.redAccent : Colors.teal,
-                    boxShadow: [
-                      const BoxShadow(
+                    boxShadow: const [
+                      BoxShadow(
                         color: Colors.black26,
                         blurRadius: 10,
                         spreadRadius: 2,
@@ -128,55 +125,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             const SizedBox(height: 40),
 
-            // 3. ACTION BUTTONS (Visual Scan & Map)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                children: [
-                  // --- VISUAL SCAN BUTTON ---
-                  Expanded(
-                    child: _buildActionButton(
-                      icon: Icons.camera_alt,
-                      label: "Visual Scan",
-                      color: Colors.orangeAccent,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          // 🔴 REMOVED 'const' HERE
-                          MaterialPageRoute(
-                            builder: (context) => VisualScanScreen(),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-
-                  const SizedBox(width: 15),
-
-                  // --- LIVE MAP BUTTON ---
-                  Expanded(
-                    child: _buildActionButton(
-                      icon: Icons.public,
-                      label: "Live Map",
-                      color: Colors.blueAccent,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          // 🔴 REMOVED 'const' HERE
-                          MaterialPageRoute(
-                            builder: (context) => WebMapScreen(),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 30),
-
-            // 4. STATS CARDS
+            // 📊 STATS CARDS
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -185,12 +134,79 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
 
-            const SizedBox(height: 30),
+            const SizedBox(height: 20),
+
+            // 🛠️ ACTION BUTTONS (Camera & Map)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 30.0),
+              child: Column(
+                children: [
+                  // --- NEW: CAMERA CHECK BUTTON ---
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const ImageCheckScreen()),
+                        );
+                      },
+                      icon: const Icon(Icons.camera_alt, color: Colors.white),
+                      label: Text(
+                        "Visual Health Check",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.orange, // Distinct color for images
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        elevation: 5,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  // --- EXISTING: MAP BUTTON ---
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const MapScreen()),
+                        );
+                      },
+                      icon: const Icon(Icons.public, color: Colors.white),
+                      label: Text(
+                        "View Live Disease Map",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.redAccent, 
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        elevation: 5,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 30), // Extra padding at bottom for scrolling
           ],
         ),
       ),
-
-      // 5. CHAT BUTTON
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           Navigator.push(
@@ -204,37 +220,6 @@ class _HomeScreenState extends State<HomeScreen> {
           "Ask AI Vet",
           style: GoogleFonts.poppins(color: Colors.white),
         ),
-      ),
-    );
-  }
-
-  Widget _buildActionButton({
-    required IconData icon,
-    required String label,
-    required Color color,
-    required VoidCallback onTap,
-  }) {
-    return ElevatedButton(
-      onPressed: onTap,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: color,
-        padding: const EdgeInsets.symmetric(vertical: 20),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        elevation: 3,
-      ),
-      child: Column(
-        children: [
-          Icon(icon, color: Colors.white, size: 30),
-          const SizedBox(height: 5),
-          Text(
-            label,
-            style: GoogleFonts.poppins(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 14,
-            ),
-          ),
-        ],
       ),
     );
   }

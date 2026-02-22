@@ -3,50 +3,33 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  // Replace with your actual Render URL
-  static const String baseUrl = "http://127.0.0.1:5000";
+  // NOTE: If using Android Emulator, use '10.0.2.2' instead of 'localhost'
+  // If using a real phone, use your PC's Wi-Fi IP address (e.g., 192.168.1.x)
+  static const String baseUrl = "https://iedc-backend-1.onrender.com"; 
 
-  // 1. AUDIO PREDICTION
   Future<Map<String, dynamic>?> uploadAudio(String filePath) async {
     try {
-      var uri = Uri.parse("$baseUrl/predict");
+      var uri = Uri.parse("$baseUrl/predict-audio");
       var request = http.MultipartRequest('POST', uri);
+      
+      // Attach the file
       request.files.add(await http.MultipartFile.fromPath('audio', filePath));
 
+      print("📤 Sending audio to server...");
       var response = await request.send();
 
       if (response.statusCode == 200) {
         var responseData = await response.stream.bytesToString();
-        return jsonDecode(responseData);
+        var json = jsonDecode(responseData);
+        print("📥 Server Response: $json");
+        return json;
       } else {
+        print("❌ Server Error: ${response.statusCode}");
         return null;
       }
     } catch (e) {
+      print("❌ Connection Error: $e");
       return null;
-    }
-  }
-
-  // 2. VISUAL PREDICTION (NEW)
-  Future<Map<String, dynamic>> predictImage(File imageFile) async {
-    try {
-      var uri = Uri.parse("$baseUrl/predict_visual");
-      var request = http.MultipartRequest('POST', uri);
-
-      // key must be 'image' to match flask
-      request.files.add(
-        await http.MultipartFile.fromPath('image', imageFile.path),
-      );
-
-      var response = await request.send();
-
-      if (response.statusCode == 200) {
-        var responseData = await response.stream.bytesToString();
-        return jsonDecode(responseData);
-      } else {
-        return {"status": "Server Error", "confidence": "0%"};
-      }
-    } catch (e) {
-      return {"status": "Connection Error", "confidence": "0%"};
     }
   }
 }

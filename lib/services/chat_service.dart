@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 
 class ChatService {
   // 🟢 REPLACE WITH YOUR NEW GROQ KEY (starts with gsk_...)
-  static const String _apiKey = "YOUR_API_KEY";
+  static const String _apiKey = "YOUR_GROQ_API_KEY";
 
   // Groq API Endpoint
   static const String _baseUrl =
